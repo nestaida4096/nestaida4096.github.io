@@ -16,6 +16,7 @@
   <title>Oyama142859 | 山と水、そして技術</title>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
   <header class="site-header">
     <nav class="nav shell" aria-label="メインナビゲーション">
       <a class="brand" href="#home" aria-label="Oyama142859 ホーム">
@@ -23,18 +24,18 @@
         <span>Oyama142859</span>
       </a>
       <div class="nav-links">
-        <a class="nav-link is-active" href="#home">ホーム</a>
+        <a class="nav-link is-active" href="#home" aria-current="location">ホーム</a>
         <a class="nav-link" href="#capabilities">出来ること</a>
         <a class="nav-contact" href="contact.html">CONTACT <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
 
-  <main>
-    <section class="hero" id="home">
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-copy shell">
         <p class="eyebrow reveal"><span class="eyebrow-dot"></span> PERSONAL PORTFOLIO <span>— JAPAN</span></p>
-        <h1 class="hero-title">
+        <h1 class="hero-title" id="hero-title">
           <span class="title-line reveal">山のように深く、</span>
           <span class="title-line title-accent reveal">水のようにしなやかに。</span>
         </h1>
@@ -43,7 +44,7 @@
           学びながら、Minecraftを中心にプログラムや仕組みをつくっています。
         </p>
         <a class="scroll-cue reveal" href="#capabilities">
-          <span class="scroll-cue-line"></span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
           <span>SCROLL TO EXPLORE</span>
         </a>
       </div>
@@ -70,16 +71,16 @@
       </div>
     </section>
 
-    <section class="about section shell" id="capabilities">
+    <section class="about section shell" id="capabilities" aria-labelledby="capabilities-title">
       <div class="section-heading reveal">
         <p class="section-kicker">02 / WHAT I DO</p>
-        <h2>興味を、かたちに。</h2>
+        <h2 id="capabilities-title">興味を、かたちに。</h2>
         <p class="section-lead">技術を学び、試し、少しずつ実際に動くものへ。<br>現在取り組んでいることを紹介します。</p>
       </div>
 
       <div class="activity-list">
         <article class="activity reveal">
-          <span class="activity-number">01</span>
+          <span class="activity-number" aria-hidden="true">01</span>
           <div class="activity-body">
             <h3>Minecraft 開発</h3>
             <p>主にMinecraft向けのModや、ゲームプレイを支える補助ツール・仕組みを開発しています。Javaを中心に、アイデアを実際に動く機能へ落とし込むことに取り組んでいます。</p>
@@ -87,7 +88,7 @@
           <span class="activity-mark" aria-hidden="true">↗</span>
         </article>
         <article class="activity reveal">
-          <span class="activity-number">02</span>
+          <span class="activity-number" aria-hidden="true">02</span>
           <div class="activity-body">
             <h3>AIとソフトウェア開発</h3>
             <p>ChatGPTなどのAIを開発パートナーとして活用。設計の検討、実装、デバッグ、改善を繰り返しながら、技術的な課題の解決に挑戦しています。</p>
@@ -95,7 +96,7 @@
           <span class="activity-mark" aria-hidden="true">↗</span>
         </article>
         <article class="activity reveal">
-          <span class="activity-number">03</span>
+          <span class="activity-number" aria-hidden="true">03</span>
           <div class="activity-body">
             <h3>Minecraft Transit Railway</h3>
             <p>Minecraft Transit Railway（MTR）の日本コミュニティに積極的に参加しています。鉄道システムや駅・路線づくり、関連技術など、交通をテーマにした活動に関心があります。</p>
@@ -105,10 +106,10 @@
       </div>
     </section>
 
-    <section class="closing">
+    <section class="closing" aria-labelledby="closing-title">
       <div class="closing-inner shell reveal">
         <p class="section-kicker">03 / KEEP EXPLORING</p>
-        <p class="closing-copy">好奇心を出発点に、<br><span>まだないものをつくる。</span></p>
+        <h2 class="closing-copy" id="closing-title">好奇心を出発点に、<br><span>まだないものをつくる。</span></h2>
         <a class="text-link" href="contact.html">SNS・連絡先を見る <span aria-hidden="true">↗</span></a>
       </div>
       <div class="closing-wave" aria-hidden="true"></div>
