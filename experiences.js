@@ -41,7 +41,7 @@
     };
 
     const makeIndex = () => mods.map((mod) =>
-      '[ [files]]\nfile = "' + mod.file + '"\nhash = "sample-hash-' + mod.id + '"\nmetafile = "' + mod.id + '.pw.toml"\n'
+      '[[files]]\nfile = "' + mod.file + '"\nhash = "sample-hash-' + mod.id + '"\nmetafile = "' + mod.id + '.pw.toml"\n'
     ).join("\n");
 
     const renderPreview = () => {
