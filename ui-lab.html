@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f5">
+  <meta name="description" content="スクロール、クリッピング、ドロップダウン、フォーカスなどのUI挙動を試せる実験室です。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="experiences.css">
+  <title>UI Interaction Lab | Oyama142857</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="メインナビゲーション">
+      <a class="brand" href="index.html"><img class="brand-icon" src="assets/brand-mark.svg" alt=""><span>Oyama142857</span></a>
+      <div class="nav-links"><a class="nav-link" href="index.html#capabilities">ホーム</a><a class="nav-contact" href="contact.html">CONTACT <span aria-hidden="true">↗</span></a></div>
+    </nav>
+  </header>
+  <main id="main-content" class="experience-main shell" tabindex="-1">
+    <header class="experience-header">
+      <p class="section-kicker">INTERACTIVE LAB / 02</p>
+      <h1 class="experience-title">UI Interaction Lab</h1>
+      <p class="experience-description">UIコンポーネントの挙動を実際に操作して確認できる実験室です。スクロール領域のクリッピングと、領域外に展開するドロップダウンの扱いなどを試せます。</p>
+    </header>
+    <div class="lab-grid">
+      <section class="lab-panel" aria-labelledby="clip-title">
+        <h2 id="clip-title">01 / Clipping</h2>
+        <p>スクロール・表示領域からはみ出した通常コンテンツは、コンテナの境界でクリッピングされます。</p>
+        <div class="clip-demo" aria-label="一部が表示領域からはみ出すコンテンツの例">
+          <div class="clip-demo-content"><strong>通常のコンテンツ</strong><p>この領域は親コンテナの幅・高さを超えています。外側にはみ出した部分は表示されません。</p><p>クリッピング対象となるコンテンツの例です。</p></div>
+        </div>
+      </section>
+      <section class="lab-panel" aria-labelledby="dropdown-title">
+        <h2 id="dropdown-title">02 / Dropdown exception</h2>
+        <p>ドロップダウンメニューは例外として、親の表示領域を越えて展開できる想定です。</p>
+        <div class="clip-demo" style="overflow:visible">
+          <div class="clip-demo-content" style="width:100%;min-height:95px">
+            <strong>メニューの配置領域</strong>
+            <div class="dropdown-stage">
+              <button class="experience-button" id="dropdown-toggle" type="button" aria-expanded="false" aria-controls="dropdown-menu">メニューを開く ▾</button>
+              <div class="dropdown-menu" id="dropdown-menu" hidden>
+                <button type="button" data-menu-choice="設定を開く">設定を開く</button>
+                <button type="button" data-menu-choice="表示を切り替える">表示を切り替える</button>
+                <button type="button" data-menu-choice="ヘルプを見る">ヘルプを見る</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="focus-status" id="dropdown-status" role="status" aria-live="polite">メニューは閉じています。</p>
+      </section>
+      <section class="lab-panel" aria-labelledby="scroll-title">
+        <h2 id="scroll-title">03 / Scroll container</h2>
+        <p>この領域だけをスクロールできます。外側のページとは独立したスクロール領域です。</p>
+        <div class="scroll-demo" tabindex="0" aria-label="内部スクロールのデモ">
+          <div class="scroll-demo-item">項目 01 — スクロール領域の先頭</div>
+          <div class="scroll-demo-item">項目 02 — 内部だけをスクロール</div>
+          <div class="scroll-demo-item">項目 03 — コンテンツが続きます</div>
+          <div class="scroll-demo-item">項目 04 — 最後の項目</div>
+        </div>
+      </section>
+      <section class="lab-panel" aria-labelledby="focus-title">
+        <h2 id="focus-title">04 / Keyboard & focus</h2>
+        <p>Tabキーでフォーカスを移動し、フォーカスリングや入力状態を確認できます。</p>
+        <div class="focus-demo">
+          <label for="focus-input">テキスト入力
+            <input class="experience-input" id="focus-input" type="text" placeholder="ここに入力できます">
+          </label>
+          <button class="experience-button secondary" id="focus-action" type="button">フォーカス操作を確認</button>
+          <p class="focus-status" id="focus-status" role="status" aria-live="polite">キーボードでも操作できます。</p>
+        </div>
+      </section>
+      <section class="lab-panel" aria-labelledby="motion-title">
+        <h2 id="motion-title">05 / Motion preference</h2>
+        <p>動きを一時停止して比較できます。OSの「視差効果を減らす」設定も尊重します。</p>
+        <div class="motion-demo" id="motion-demo"><span class="motion-orb" aria-hidden="true"></span></div>
+        <button class="experience-button secondary" id="motion-toggle" type="button" aria-pressed="false" style="margin-top:14px">アニメーションを一時停止</button>
+      </section>
+    </div>
+    <a class="experience-footer-link" href="index.html#capabilities">← ポートフォリオに戻る</a>
+  </main>
+  <footer class="footer shell"><a class="footer-brand" href="index.html">Oyama142857</a><span>© <span id="year">2026</span> Oyama142857</span><a href="contact.html">CONTACT ↗</a></footer>
+  <script src="experiences.js" defer></script>
+</body>
+</html>
