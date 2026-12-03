@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f5">
+  <meta name="description" content="仮想ファイルシステム上でModパック管理を体験できます。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="experiences.css">
+  <title>Packwiz Web Manager | Oyama142857</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="メインナビゲーション">
+      <a class="brand" href="index.html"><img class="brand-icon" src="assets/brand-mark.svg" alt=""><span>Oyama142857</span></a>
+      <div class="nav-links"><a class="nav-link" href="index.html#capabilities">ホーム</a><a class="nav-contact" href="contact.html">CONTACT <span aria-hidden="true">↗</span></a></div>
+    </nav>
+  </header>
+  <main id="main-content" class="experience-main shell" tabindex="-1">
+    <header class="experience-header">
+      <p class="section-kicker">INTERACTIVE LAB / 01</p>
+      <h1 class="experience-title">Packwiz Web Manager</h1>
+      <p class="experience-description">仮想のModパックを編集して、変更内容を確認してみましょう。ここでの操作はブラウザー内のサンプルデータだけに反映され、実際のファイルやGitHubには一切アクセスしません。</p>
+    </header>
+    <div class="experience-toolbar">
+      <p><strong>Sandbox mode</strong> · 仮想ファイルシステム / ページを再読み込みすると初期状態に戻ります</p>
+      <button class="experience-button secondary" id="reset-pack" type="button">初期状態に戻す</button>
+    </div>
+    <div class="experience-workspace">
+      <section class="experience-panel" aria-labelledby="files-title">
+        <div class="experience-panel-heading"><h2 id="files-title">仮想ファイル</h2><small>FILE SYSTEM</small></div>
+        <nav class="file-tree" aria-label="仮想ファイル一覧">
+          <ul>
+            <li><button class="folder" type="button" disabled>▾ sample-modpack/</button>
+              <ul>
+                <li><button type="button" data-file="pack.toml" aria-current="true">▤ pack.toml</button></li>
+                <li><button type="button" data-file="index.toml">▤ index.toml</button></li>
+                <li><button type="button" data-file=".pw.toml">▤ .pw.toml</button></li>
+                <li><button type="button" data-file="README.md">▤ README.md</button></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </section>
+      <section class="experience-panel" aria-labelledby="manager-title">
+        <div class="experience-panel-heading"><h2 id="manager-title">Mod パック</h2><small id="mod-count">3 MODS</small></div>
+        <div class="mod-toolbar">
+          <label class="visually-hidden" for="mod-search">Modを検索</label>
+          <input class="experience-input" id="mod-search" type="search" placeholder="Mod名で検索…" autocomplete="off">
+          <button class="experience-button" id="add-mod" type="button">サンプルModを追加</button>
+        </div>
+        <div class="mod-list" id="mod-list" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="experience-panel" style="margin-top:18px" aria-labelledby="preview-title">
+      <div class="experience-panel-heading"><h2 id="preview-title">ファイルプレビュー</h2><small id="preview-name">pack.toml</small></div>
+      <pre class="code-preview" id="file-preview" tabindex="0" aria-label="選択した仮想ファイルの内容"></pre>
+    </section>
+    <p class="change-log" id="change-log" role="status" aria-live="polite"><strong>操作ログ：</strong> サンプルのModパックを読み込みました。</p>
+    <a class="experience-footer-link" href="index.html#capabilities">← ポートフォリオに戻る</a>
+  </main>
+  <footer class="footer shell"><a class="footer-brand" href="index.html">Oyama142857</a><span>© <span id="year">2026</span> Oyama142857</span><a href="contact.html">CONTACT ↗</a></footer>
+  <script src="experiences.js" defer></script>
+</body>
+</html>
