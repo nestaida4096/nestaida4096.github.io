@@ -25,7 +25,7 @@ Demonstrate the core workflow of a Packwiz-style modpack manager using an in-mem
 ### Included interactions
 
 - Browse a sample virtual file tree.
-- Preview `pack.toml`, `index.toml`, `.pw.toml`, and `README.md`.
+- Preview `pack.toml`, `index.toml`, a representative `mods/*.pw.toml` metadata file, and `README.md`.
 - Search the sample mod list.
 - Add a sample mod, remove an installed mod, and apply a sample version update.
 - See the generated TOML preview and a short operation log.
@@ -38,7 +38,7 @@ Demonstrate the core workflow of a Packwiz-style modpack manager using an in-mem
 - Do not read local files or contact GitHub, Modrinth, or Packwiz APIs.
 - Do not perform real downloads, commits, or filesystem writes.
 - Clearly identify the environment as a sandbox and explain that reload resets it.
-- Sample package metadata is illustrative, not a live catalog.
+- Sample package metadata is illustrative, not a live catalog. Placeholder hashes and the reserved `.invalid` download URL are never used for downloads.
 
 ## 02 — UI Interaction Lab
 
