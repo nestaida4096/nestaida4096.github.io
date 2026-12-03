@@ -19,9 +19,8 @@
       { id: "indium", name: "Indium", version: "1.0.30", file: "indium-1.0.30.jar" }
     ];
     const fileTemplates = {
-      "README.md": "# Sample Modpack\n\nThis is a fictional modpack used by the portfolio sandbox.\n\nAll changes exist only in temporary browser memory.\n",
-      ".pw.toml": "name = \"sample-modpack\"\nauthor = \"demo\"\nversion = \"1.0.0\"\n",
-      "pack.toml": 'name = "sample-modpack"\nauthor = "demo"\nversion = "1.0.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\n',
+      "README.md": "# Sample Modpack\n\nFictional sample data for the portfolio sandbox.\n\nAll changes exist only in temporary browser memory.\n",
+      "pack.toml": 'name = "sample-modpack"\nauthor = "demo"\nversion = "1.0.0"\npack-format = "packwiz:1.1.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = "' + "0".repeat(64) + '"\n\n[versions]\nminecraft = "1.20.1"\nfabric = "0.15.11"\n',
       "index.toml": ""
     };
     let mods = initialMods.map((mod) => ({ ...mod }));
@@ -40,21 +39,26 @@
       log.append(strong, document.createTextNode(" " + message));
     };
 
-    const makeIndex = () => mods.map((mod) =>
-      '[[files]]\nfile = "' + mod.file + '"\nhash = "sample-hash-' + mod.id + '"\nmetafile = "' + mod.id + '.pw.toml"\n'
-    ).join("\n");
+    const makeIndex = () => [
+      'hash-format = "sha256"',
+      ...mods.map((mod) =>
+        '[[files]]\nfile = "mods/' + mod.id + '.pw.toml"\nhash = "' + "0".repeat(64) + '"\nmetafile = true'
+      )
+    ].join("\n\n");
 
     const renderPreview = () => {
       let text = fileTemplates[selectedFile] || "";
       if (selectedFile === "index.toml") text = makeIndex();
-      if (selectedFile === "pack.toml") {
-        text = 'name = "sample-modpack"\nauthor = "demo"\nversion = "1.0.0"\n\n[index]\nfile = "index.toml"\nhash-format = "sha256"\n';
-      }
       if (selectedFile === ".pw.toml") {
-        text = mods.map((mod) => '[' + mod.id + ']\nname = "' + mod.name + '"\nversion = "' + mod.version + '"\n').join("\n");
+        const mod = mods[0];
+        text = mod
+          ? 'name = "' + mod.name + '"\nfilename = "' + mod.file + '"\nside = "both"\n\n[download]\nurl = "https://example.invalid/' + mod.id + '.jar"\nhash-format = "sha256"\nhash = "' + "0".repeat(64) + '"\n'
+          : "# No sample mod metadata is currently available.\n";
       }
       preview.textContent = text;
-      previewName.textContent = selectedFile;
+      previewName.textContent = selectedFile === ".pw.toml"
+        ? (mods[0] ? "mods/" + mods[0].id + ".pw.toml" : "mods/*.pw.toml")
+        : selectedFile;
       document.querySelectorAll("[data-file]").forEach((button) => {
         if (button.dataset.file === selectedFile) button.setAttribute("aria-current", "true");
         else button.removeAttribute("aria-current");
