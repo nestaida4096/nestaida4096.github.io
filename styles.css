@@ -152,3 +152,7 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 
 /* Accessible visually-hidden utility for form labels */
 .visually-hidden { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }
+
+
+/* Fluxer brand asset is kept in the site's assets directory. */
+.social-logo-fluxer { width: 40px !important; height: 40px !important; object-fit: contain; }
