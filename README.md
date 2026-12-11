@@ -2,7 +2,16 @@
 
 A responsive, single-page Japanese portfolio built with plain HTML, CSS, and JavaScript.
 
-## CMS\n\n- `admin.html` — GitHub-token-gated full-screen announcement editor\n- `data/announcements.json` — announcement records (drafts and publication schedule included)\n- `announcement.html` — public announcement detail page\n- The CMS writes directly to the `main` branch through the GitHub Contents API. Use a fine-grained token scoped to this repository with Contents read/write permission. The token is held in session storage only and cleared on logout.\n- Scheduled announcements become visible automatically at their publication time because the public site filters the JSON feed at request time. GitHub Pages does not run scheduled jobs.\n- **Security limitation:** this is a static public GitHub Pages site. Token validation gates the CMS interface, but it does not make the repository or public site private. Do not store secrets or private content here.\n\n## Files
+## CMS
+
+- `admin.html` — GitHub-token-gated full-screen announcement editor
+- `data/announcements.json` — announcement records (drafts and publication schedule included)
+- `announcement.html` — public announcement detail page
+- The CMS writes directly to the `main` branch through the GitHub Contents API. Use a fine-grained token scoped to this repository with Contents read/write permission. The token is held in session storage only and cleared on logout.
+- Scheduled announcements become visible automatically at their publication time because the public site filters the JSON feed at request time. GitHub Pages does not run scheduled jobs.
+- **Security limitation:** this is a static public GitHub Pages site. Token validation gates the CMS interface, but it does not make the repository or public site private. Do not store secrets or private content here.
+
+## Files
 
 - `index.html` — portfolio homepage
 - `contact.html` — social/contact links
