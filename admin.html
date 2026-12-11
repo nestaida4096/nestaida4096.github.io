@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f8f5">
+<meta name="robots" content="noindex,nofollow"><title>CMS管理 | Oyama142857</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="admin.css">
+</head><body>
+<main id="app">
+<section id="auth-screen" class="auth-screen">
+ <form id="auth-form" class="auth-panel">
+  <a class="admin-brand" href="index.html">Oyama142857 <span>/ CMS</span></a>
+  <p class="eyebrow">PRIVATE CONTENT MANAGEMENT</p><h1>管理画面にログイン</h1>
+  <p class="muted">GitHub Personal Access Tokenで本人確認します。トークンはこのブラウザーのタブを閉じるまで保持し、GitHub APIへの通信にのみ使用します。</p>
+  <label for="github-token">GitHub Token</label><input id="github-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." required>
+  <button class="primary full" type="submit">認証して管理画面へ</button><p id="auth-error" class="error" role="alert"></p>
+  <details><summary>必要なトークン権限</summary><p>Fine-grained personal access tokenを推奨します。対象リポジトリを <code>nestaida4096/nestaida4096.github.io</code> に限定し、Repository permissionsの <strong>Contents: Read and write</strong> と Metadata: Read-only を付与してください。</p><p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHubでトークンを作成 ↗</a></p></details>
+  <p class="security-note">このサイトはGitHub Pagesの静的サイトです。トークン認証はCMS操作画面へのゲートであり、公開サイト自体や公開リポジトリのファイルを非公開にするものではありません。</p>
+ </form>
+</section>
+<section id="cms-screen" class="cms-screen" hidden>
+ <header class="topbar"><a class="admin-brand" href="index.html">Oyama142857 <span>/ CMS</span></a><div class="top-actions"><span id="user-label" class="user-label"></span><button id="logout" class="quiet">ログアウト</button></div></header>
+ <div class="cms-layout">
+  <aside class="sidebar"><p class="side-label">CONTENT</p><button class="side-link active" data-view="articles">お知らせ <span id="article-count">0</span></button><button id="new-article" class="primary side-new">＋ 新しいお知らせ</button><div class="sidebar-bottom"><a href="index.html" target="_blank" rel="noopener">サイトを表示 ↗</a><small>GitHub Pages CMS</small></div></aside>
+  <section class="workspace">
+   <div id="list-view">
+    <div class="page-heading"><div><p class="eyebrow">CONTENT / ANNOUNCEMENTS</p><h1>お知らせ管理</h1><p class="muted">記事の作成・編集・公開状態を管理します。</p></div><button id="new-article-top" class="primary">＋ 新しいお知らせ</button></div>
+    <div class="list-toolbar"><input id="search-articles" type="search" placeholder="タイトル・本文を検索"><select id="status-filter" aria-label="公開状態"><option value="all">すべての状態</option><option value="published">公開中</option><option value="scheduled">予約</option><option value="draft">下書き</option><option value="expired">公開終了</option></select><button id="reload" class="quiet">再読み込み</button></div>
+    <div id="article-list" class="article-list"><p class="muted">読み込み中…</p></div>
+   </div>
+   <div id="editor-view" hidden>
+    <div class="editor-top"><button id="back-to-list" class="quiet">← 一覧へ戻る</button><div class="editor-actions"><span id="save-state" class="save-state">未保存</span><button id="preview-toggle" class="quiet">プレビュー</button><button id="save-draft" class="secondary">下書き保存</button><button id="publish" class="primary">公開・予約</button></div></div>
+    <div class="editor-grid">
+     <div class="editor-main">
+      <p class="eyebrow">ARTICLE EDITOR</p><input id="article-title" class="title-input" maxlength="120" placeholder="記事タイトル" aria-label="記事タイトル">
+      <div class="slug-row"><label for="article-slug">URL ID</label><input id="article-slug" placeholder="article-slug" maxlength="100"><span>.html?id=...</span></div>
+      <div class="format-toolbar"><button type="button" data-insert="**|**">太字</button><button type="button" data-insert="## |">見出し</button><button type="button" data-insert="[リンク](https://example.com)">リンク</button><button type="button" data-insert="- ">リスト</button><span>Markdown対応</span></div>
+      <textarea id="article-body" class="body-editor" placeholder="お知らせの本文をMarkdownで入力…" spellcheck="true"></textarea>
+      <div id="preview-pane" class="preview-pane" hidden><p class="preview-label">PREVIEW</p><div id="preview-content" class="markdown"></div></div>
+     </div>
+     <aside class="editor-settings">
+      <section class="settings-card"><h2>公開設定</h2><label for="article-status">ステータス</label><select id="article-status"><option value="draft">下書き</option><option value="published">公開</option><option value="scheduled">予約公開</option></select>
+       <label for="publish-at">公開日時</label><input id="publish-at" type="datetime-local">
+       <label for="expire-at">公開終了日時（任意）</label><input id="expire-at" type="datetime-local">
+       <label for="article-category">カテゴリー</label><input id="article-category" maxlength="40" placeholder="お知らせ">
+      </section>
+      <section class="settings-card"><h2>表示情報</h2><label for="article-summary">概要</label><textarea id="article-summary" rows="3" maxlength="240" placeholder="一覧に表示する短い説明"></textarea>
+       <label for="article-cover">カバー画像URL（任意）</label><input id="article-cover" type="url" placeholder="https://…">
+       <label for="article-tags">タグ（カンマ区切り）</label><input id="article-tags" placeholder="開発, 更新情報">
+      </section>
+      <section class="settings-card danger-zone"><h2>削除</h2><p>記事をデータから完全に削除します。</p><button id="delete-article" class="danger" disabled>この記事を削除</button></section>
+     </aside>
+    </div>
+   </div>
+   <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  </section>
+ </div>
+</section>
+</main><script src="admin.js" defer></script></body></html>
