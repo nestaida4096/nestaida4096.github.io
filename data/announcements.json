@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T08:47:15.779Z",
+  "updatedAt": "2026-12-12T08:49:23.490Z",
   "articles": [
     {
       "id": "fluxer_community_release",
       "title": "日本語話者向け汎用雑談コミュニティ「おやまのコミュニティ」のご案内",
       "body": "日本語話者向けの汎用雑談コミュニティ「おやまのコミュニティ」を設立いたしました。\n## このコミュニティについて\nDiscordから移行した方のために、Fluxerの用語集などFluxer初心者向けのコンテンツを用意しています。\nFluxerを覚えるために知っておくべきことや、「Discordでいう〇〇は、Fluxerで何というのだろう」となりそうな用語をピックアップして紹介しています。\n## 参加方法\n[招待リンク](https://fluxer.gg/FuMzy6ok)\n上のリンクをクリックしてご参加ください。",
-      "summary": "",
+      "summary": "Fluxer内でのコミュニティ設立の案内",
       "status": "published",
       "category": "お知らせ",
       "tags": [
@@ -16,7 +16,7 @@
       "publishAt": "2026-12-12T08:30:00.000Z",
       "expireAt": null,
       "createdAt": "2026-12-12T07:17:34.278Z",
-      "updatedAt": "2026-12-12T08:47:15.779Z"
+      "updatedAt": "2026-12-12T08:49:23.490Z"
     },
     {
       "id": "一部か-知り合う連絡先をdiscordからfluxerに移行します",
