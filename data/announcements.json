@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T07:17:41.666Z",
+  "updatedAt": "2026-12-12T07:31:00.033Z",
   "articles": [
     {
       "id": "fluxer_community_release",
@@ -9,12 +9,14 @@
       "summary": "",
       "status": "scheduled",
       "category": "お知らせ",
-      "tags": [],
+      "tags": [
+        "Fluxer"
+      ],
       "cover": "",
       "publishAt": "2026-12-12T08:30:00.000Z",
       "expireAt": null,
       "createdAt": "2026-12-12T07:17:34.278Z",
-      "updatedAt": "2026-12-12T07:17:41.666Z"
+      "updatedAt": "2026-12-12T07:31:00.033Z"
     },
     {
       "id": "一部か-知り合う連絡先をdiscordからfluxerに移行します",
