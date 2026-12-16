@@ -4,58 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>404 Not Found</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    body {
-      box-sizing: border-box;
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px;
-      display: grid;
-      place-items: center;
-      background: Canvas;
-      color: CanvasText;
-    }
-    main {
-      width: min(100%, 560px);
-      text-align: center;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(4rem, 15vw, 7rem);
-      line-height: 1;
-      letter-spacing: -0.06em;
-    }
-    h2 {
-      margin: 18px 0 10px;
-      font-size: 1.35rem;
-    }
-    p {
-      line-height: 1.8;
-      color: GrayText;
-    }
-    a {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 12px 20px;
-      border-radius: 8px;
-      background: #2563eb;
-      color: white;
-      text-decoration: none;
-    }
-    a:hover { background: #1d4ed8; }
-  </style>
+  <title>ページを移動しています...</title>
+  <script>
+    (function () {
+      var destination = "https://www.oyama142857.f5.si"
+        + window.location.pathname
+        + window.location.search
+        + window.location.hash;
+
+      window.location.replace(destination);
+    })();
+  </script>
 </head>
 <body>
-  <main>
-    <h1>404</h1>
-    <h2>ページが見つかりません</h2>
-    <p>指定されたページは存在しないか、移動または削除された可能性があります。</p>
-    <a href="https://www.oyama142857.f5.si/">トップページへ移動</a>
-  </main>
+  <p>対応するページへ移動しています。</p>
+  <p>自動的に移動しない場合は
+    <a href="https://www.oyama142857.f5.si/">トップページ</a>
+    を開いてください。
+  </p>
 </body>
 </html>
